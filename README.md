@@ -7,11 +7,13 @@ https://mattbarkway.dev
 ## Run it locally
 
 Install dependencies
+
 ```bash
 pnpm install
 ```
 
 Run in development mode
+
 ```bash
 pnpm run dev
 ```

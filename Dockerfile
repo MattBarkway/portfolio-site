@@ -1,7 +1,6 @@
-FROM node:22-bullseye as builder
+FROM node:26-bookworm AS builder
 
-RUN corepack enable
-RUN corepack prepare pnpm@10.25.0 --activate
+RUN npm install -g pnpm@12.16.1
 
 WORKDIR /app
 
@@ -13,15 +12,14 @@ COPY . .
 
 RUN pnpm build
 
-FROM node:22-bullseye
+FROM node:26-bookworm
 
 WORKDIR /app
 
-RUN corepack enable
-RUN corepack prepare pnpm@10.25.0 --activate
+RUN npm install -g pnpm@12.16.1
 
 COPY --from=builder /app /app
 
-ENV PORT 8080
+ENV PORT=8080
 
 CMD ["pnpm", "start"]
