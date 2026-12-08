@@ -1,5 +1,14 @@
 [
   {
+    "title": "Ludwig",
+    "name": "ludwig",
+    "description": "Live captions for a room, with each line labelled by who said it. Built for a deaf family member.",
+    "text": "Live captions for a room, built for a deaf family member. A tablet shows the captions in large print, and everyone else joins by scanning a QR code so their phone becomes a mic. The server works out who is speaking by comparing how loud each phone hears them, and labels each caption with their name. Built with TypeScript (Node, WebSockets, Vite) and a Python speech worker, running on Fly.io with hosted speech-to-text. Try it out below: open it on one device, then scan the code with your phone and start talking. Public rooms have a small daily allowance of caption minutes.",
+    "image": "/projects/ludwig.png",
+    "url": "https://ludwig.mattbarkway.dev",
+    "buttonText": "Try it out"
+  },
+  {
     "title": "SummitStats",
     "name": "summit-stats",
     "description": "SummitStats lets you analyse your Strava data with custom analytics and visualizations.",

@@ -9,6 +9,7 @@ type Props = {
   github_url?: string;
   image?: string;
   url?: string;
+  buttonText?: string;
 };
 
 export default function ProjectDetails({
@@ -18,6 +19,7 @@ export default function ProjectDetails({
   github_url,
   image,
   url,
+  buttonText,
 }: Props) {
   return (
     <motion.div
@@ -64,7 +66,7 @@ export default function ProjectDetails({
             className="flex items-center gap-2 px-3 py-1 bg-gray-700 rounded hover:bg-gray-600 text-white text-sm font-medium"
             title="View deployed project"
           >
-            🔗 Take a look
+            🔗 {buttonText ?? "Take a look"}
           </a>
         )}
       </div>
