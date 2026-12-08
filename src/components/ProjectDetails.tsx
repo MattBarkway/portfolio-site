@@ -14,7 +14,6 @@ type Props = {
 
 export default function ProjectDetails({
   title,
-  description,
   text,
   github_url,
   image,

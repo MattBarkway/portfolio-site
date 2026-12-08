@@ -1,9 +1,9 @@
 "use client";
-import { useProjects } from "@/hooks/useProjects";
 import { AnimatePresence, motion } from "framer-motion";
 import PageIntro from "@/components/PageIntro";
-import ProjectGrid from "@/components/ProjectGrid";
 import ProjectDetailWrapper from "@/components/ProjectDetailWrapper";
+import ProjectGrid from "@/components/ProjectGrid";
+import { useProjects } from "@/hooks/useProjects";
 
 const FADE_DURATION = 0.3;
 

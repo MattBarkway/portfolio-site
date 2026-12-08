@@ -20,6 +20,7 @@ export default function ProjectDetailWrapper({ project, onBack }: Props) {
   return (
     <span>
       <button
+        type="button"
         onClick={onBack}
         className="mt-6 rounded bg-gray-100 px-3 py-1 text-gray-900 hover:bg-gray-200"
       >

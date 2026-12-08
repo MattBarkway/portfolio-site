@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+
 const MOVEMENT_COEFFICIENT = 0.00005;
 
 export default function Canvas() {
