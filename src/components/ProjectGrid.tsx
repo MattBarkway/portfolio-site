@@ -8,6 +8,7 @@ type Project = {
   github_url?: string;
   image?: string;
   url?: string;
+  buttonText?: string;
 };
 
 type Props = {

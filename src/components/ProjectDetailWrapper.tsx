@@ -8,6 +8,7 @@ type Project = {
   github_url?: string;
   image?: string;
   url?: string;
+  buttonText?: string;
 };
 
 type Props = {
@@ -31,6 +32,7 @@ export default function ProjectDetailWrapper({ project, onBack }: Props) {
         github_url={project.github_url}
         image={project.image}
         url={project.url}
+        buttonText={project.buttonText}
       />
     </span>
   );
