@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function Footer() {
   return (
     <footer className="mt-auto text-gray-600 text-sm py-4 flex justify-center space-x-2">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import ProjectsJSON from "@/json/projects.json";
 
@@ -13,20 +13,20 @@ export type Project = {
   buttonText?: string;
 };
 
+const chunkArray = (array: Project[], chunkSize: number) => {
+  const chunks: Project[][] = [];
+  const copy = [...array];
+  while (copy.length > 0) chunks.push(copy.splice(0, chunkSize));
+  return chunks;
+};
+
 export function useProjects(colCount: number = 3) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [chunkedProjects, setChunkedProjects] = useState<Project[][]>([]);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [activeProjectName, setActiveProjectName] = useState<string>("");
 
-  const chunkArray = (array: Project[], chunkSize: number) => {
-    const chunks: Project[][] = [];
-    const copy = [...array];
-    while (copy.length > 0) chunks.push(copy.splice(0, chunkSize));
-    return chunks;
-  };
-
-  const updateActiveProjectFromURL = () => {
+  const updateActiveProjectFromURL = useCallback(() => {
     const params = new URLSearchParams(window.location.search);
     const projectName = params.get("project") || "";
 
@@ -45,7 +45,7 @@ export function useProjects(colCount: number = 3) {
       setActiveProjectName("");
       setActiveProject(null);
     }
-  };
+  }, [projects]);
 
   useEffect(() => {
     setProjects(ProjectsJSON as Project[]);
@@ -58,7 +58,7 @@ export function useProjects(colCount: number = 3) {
     window.addEventListener("popstate", onPopState);
 
     return () => window.removeEventListener("popstate", onPopState);
-  }, [projects]);
+  }, [updateActiveProjectFromURL]);
 
   const openProject = (name: string) => {
     const project = projects.find((p) => p.name === name) || null;
